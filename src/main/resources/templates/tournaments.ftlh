@@ -5,18 +5,18 @@
 </head>
 <body>
 <h1> HEMAGONE </h><hr>
-<h4>Лучшие гладиаторы империи от Калининграда до Владивостока!</h4>
+<h4></h4>
 <form action"/" method= "get">
-Найти тварь по кличке: <input type"text" name= "title"><br>
+Поиск по названию: <input type"text" name= "title"><br>
 <input type= "submit" value="Поиск"/>
 </form>
 <#list products as product>
 <div>
-<p><b>${product.title}</b>${product.price} денариев| <a href="/product/${product.id}"> Узнать поближе...</a></p>
+<p><b>${product.title}</b>${product.price} рублей| <a href="/product/${product.id}"> Подробнее...</a></p>
 <div>
 </#list>
 <hr>
-<h3>Породить новое исчадие ада</h3>
+<h3>Создать объявление</h3>
 <form action="/product/create" method="post" enctype="multipart/form-data">
     Имя во Свинье: <input type="text" name="title"/><br><br>
     Вкратце и по сути: <input type="text" name="description"/><br><br>
@@ -28,7 +28,7 @@
   Вторая фотография: <input type="file" name="imageFiles"/><br>
   Третья фотография: <input type="file" name="imageFiles"/><br>
 
-    <input type="submit" value="Заполучить"/>
+    <input type="submit" value="Добавить"/>
 </form>
 </body>
 </html>
