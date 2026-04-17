@@ -15,6 +15,7 @@ public class Image {
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "id")
    private Long id;
+
     @Column(name = "name")
    private String name;
     @Column(name = "originalFileName")
@@ -25,8 +26,8 @@ public class Image {
    private String contentType;
     @Column(name = "isPreview")
    private boolean isPreview;
-   @Lob
-   private byte[] bytes;
+   private String filePath;
    @ManyToOne(cascade = CascadeType.REFRESH, fetch = FetchType.EAGER)
    private Product product;
+
 }
