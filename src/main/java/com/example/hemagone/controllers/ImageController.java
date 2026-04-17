@@ -1,28 +1,47 @@
 package com.example.hemagone.controllers;
-
 import com.example.hemagone.models.Image;
 import com.example.hemagone.repositories.ImageRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.InputStreamResource;
+import com.example.hemagone.services.FileStorageService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.io.ByteArrayInputStream;
+import java.io.IOException;
 
 @RestController
-@RequiredArgsConstructor
 public class ImageController {
-    private final ImageRepository imageRepository;
 
-    @GetMapping("/images/id")
-    private ResponseEntity<?> getImageById(@PathVariable Long id){
-        Image image= imageRepository.findById(id).orElse(null);
-        return ResponseEntity.ok().header("fileName", image.getOriginalFileName())
-                .contentType(MediaType.valueOf(image.getContentType()))
-                .contentLength(image.getSize())
-                .body(new InputStreamResource(new ByteArrayInputStream(image.getBytes())));
+    @Autowired
+    private ImageRepository imageRepository;
+
+    @Autowired
+    private FileStorageService fileStorageService;
+
+    @GetMapping("/image/{id}")
+    public ResponseEntity<byte[]> getImage(@PathVariable Long id) {
+        Image image = imageRepository.findById(id).orElse(null);
+        if (image == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        try {
+            byte[] imageBytes = fileStorageService.getFileBytes(image.getFilePath());
+
+            // Определяем тип контента по расширению
+            String contentType = determineContentType(image.getName());
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .body(imageBytes);
+        } catch (IOException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    private String determineContentType(String fileName) {
+        if (fileName.endsWith(".png")) return "image/png";
+        if (fileName.endsWith(".gif")) return "image/gif";
+        return "image/jpeg"; // default
     }
 }

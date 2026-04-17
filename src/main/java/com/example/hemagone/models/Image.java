@@ -25,8 +25,7 @@ public class Image {
    private String contentType;
     @Column(name = "isPreview")
    private boolean isPreview;
-   @Lob
-   private byte[] bytes;
+    private String filePath;
    @ManyToOne(cascade = CascadeType.REFRESH, fetch = FetchType.EAGER)
    private Product product;
 }
