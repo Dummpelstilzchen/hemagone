@@ -15,17 +15,18 @@ import java.util.UUID;
 public class FileStorageService {
 
     @Value("${file.upload-dir}")
-    private String uploadDir;
+    private String uploadDir= "C:\\hemagone";
 
 
-    public String saveFile(MultipartFile file) throws IOException {
 
-        Path uploadPath = Paths.get(uploadDir);
+    public String saveImage(MultipartFile file) throws IOException {
+        // 1. Создаем директорию, если её нет
+        Path uploadPath = Paths.get("C:\\hemagone");
         if (!Files.exists(uploadPath)) {
             Files.createDirectories(uploadPath);
         }
 
-
+        // 2. Генерируем уникальное имя файла (чтобы не перезаписывать)
         String originalFileName = file.getOriginalFilename();
         String extension = "";
         if (originalFileName != null && originalFileName.contains(".")) {
@@ -33,13 +34,14 @@ public class FileStorageService {
         }
         String uniqueFileName = UUID.randomUUID().toString() + extension;
 
+        // 3. Полный путь к файлу
         Path filePath = uploadPath.resolve(uniqueFileName);
 
-
+        // 4. Сохраняем файл на диск
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-
-        return uploadDir + uniqueFileName;
+        // 5. Возвращаем полный путь
+        return filePath.toString();
     }
 
 

@@ -61,7 +61,7 @@ public class TourService {
                 Image image = new Image();
 
 
-                String filePath = fileStorageService.saveFile(imageFile);
+                String filePath = fileStorageService.saveImage(imageFile);
                 image.setFilePath(filePath);
                 image.setOriginalFileName(imageFile.getOriginalFilename());
                 image.setSize(imageFile.getSize());
