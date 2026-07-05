@@ -1,3 +1,2 @@
 # hemagone
 
-Hemagone. Das Projekt
